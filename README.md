@@ -17,6 +17,7 @@ Book summaries, brain training, speaking coach, habits/journal and progress anal
 - **Review**: spaced-repetition flashcards (Leitner boxes)
 - **Brain Training**: Speed Math, Pattern Memory, Color Clash, Word Recall*, Quick Reflex*
 - **Speaking**: impromptu drills with mic recording + filler counter, tongue twisters, Pace coach* (WPM), vocabulary
+- **Confidence** (social anxiety): exposure ladder with expected-vs-actual fear tracking, daily courage challenges in 4 levels, Reply coach (match their energy, tone down eager drafts, 20-min pause), gut-or-anxiety thought check, daily self-trust promises and an evidence log
 - **Grow**: habits with streaks, mood journal and chart, growth tree
 - **Progress**: XP/levels, streaks, activity heatmap, weekly chart, skills, achievements, trends & insights*
 - **Premium** (*): 7-day offline trial or license key (`node tools/genkey.js 5`)

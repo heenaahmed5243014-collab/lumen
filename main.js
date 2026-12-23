@@ -4,6 +4,16 @@ const path = require('path');
 const fs = require('fs');
 
 const dataFile = () => path.join(app.getPath('userData'), 'lumen-data.json');
+// The app was called Lumen before; carry saved progress over from the old data folder once.
+function migrateOldData() {
+  const oldFile = path.join(app.getPath('appData'), 'Lumen', 'lumen-data.json');
+  try {
+    if (!fs.existsSync(dataFile()) && fs.existsSync(oldFile)) {
+      fs.mkdirSync(app.getPath('userData'), { recursive: true });
+      fs.copyFileSync(oldFile, dataFile());
+    }
+  } catch {}
+}
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -12,7 +22,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     backgroundColor: '#0f1222',
-    title: 'Lumen',
+    title: 'Helpful',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -24,6 +34,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  migrateOldData();
   // Allow the microphone for offline speaking practice; deny everything else.
   session.defaultSession.setPermissionRequestHandler((_wc, permission, cb) => {
     cb(permission === 'media');
@@ -45,7 +56,7 @@ app.whenReady().then(() => {
     return true;
   });
   ipcMain.handle('store:export', async (_e, data) => {
-    const { filePath } = await dialog.showSaveDialog({ defaultPath: 'lumen-backup.json' });
+    const { filePath } = await dialog.showSaveDialog({ defaultPath: 'helpful-backup.json' });
     if (!filePath) return false;
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
     return true;

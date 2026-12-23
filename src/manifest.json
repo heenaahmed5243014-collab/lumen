@@ -1,6 +1,6 @@
 {
-  "name": "Lumen — Learn, Train, Speak, Grow",
-  "short_name": "Lumen",
+  "name": "Helpful — Learn, Train, Speak, Grow",
+  "short_name": "Helpful",
   "description": "Offline self-growth app: book summaries, brain training, speaking practice, habits and progress tracking.",
   "start_url": "./index.html",
   "scope": "./",

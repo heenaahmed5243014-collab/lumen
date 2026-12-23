@@ -1,4 +1,4 @@
-# Lumen — offline self-growth desktop app
+# Helpful — offline self-growth desktop app (formerly Lumen)
 
 Book summaries, brain training, speaking coach, habits/journal and progress analytics in one Electron app. No network needed: all content is bundled and progress is saved to a local JSON file.
 
@@ -22,7 +22,7 @@ Book summaries, brain training, speaking coach, habits/journal and progress anal
 - **Progress**: XP/levels, streaks, activity heatmap, weekly chart, skills, achievements, trends & insights*
 - **Premium** (*): 7-day offline trial or license key (`node tools/genkey.js 5`)
 
-Data file: `%APPDATA%/Lumen/lumen-data.json` (Windows), `~/Library/Application Support/Lumen/` (macOS), `~/.config/Lumen/` (Linux).
+Data file: `%APPDATA%/Helpful/lumen-data.json` (Windows), `~/Library/Application Support/Helpful/` (macOS), `~/.config/Helpful/` (Linux). Data from the old Lumen folder is copied over on first launch.
 
 Note: the license check is a simple offline checksum, and the purchase buttons are not wired to a payment provider yet.
 
@@ -33,4 +33,4 @@ Test locally:
     cd src && python3 -m http.server 8080   # open http://localhost:8080
 
 Progress in the web version is saved in the browser (localStorage). Use Settings → Export backup to move it between devices.
-When you change files, bump `CACHE` in `src/sw.js` (e.g. `lumen-v2`) so installed copies update.
+When you change files, bump `CACHE` in `src/sw.js` (e.g. `lumen-v5`) so installed copies update.

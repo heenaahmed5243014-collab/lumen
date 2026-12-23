@@ -1,6 +1,6 @@
 {
-  "name": "lumen",
-  "productName": "Lumen",
+  "name": "helpful",
+  "productName": "Helpful",
   "version": "1.0.0",
   "description": "Offline self-growth desktop app: book summaries, brain training, speaking practice, habits and progress tracking.",
   "main": "main.js",
@@ -17,7 +17,7 @@
   },
   "build": {
     "appId": "app.lumen.desktop",
-    "productName": "Lumen",
+    "productName": "Helpful",
     "files": ["main.js", "preload.js", "src/**/*"],
     "win": { "target": "nsis" },
     "mac": { "target": "dmg", "category": "public.app-category.education" },

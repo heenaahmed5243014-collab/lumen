@@ -1,4 +1,4 @@
-/* Lumen — offline self-growth app. Vanilla JS, no network. */
+/* Helpful — offline self-growth app. Vanilla JS, no network. */
 (() => {
 const D = window.LUMEN_DATA;
 const $ = (s) => document.querySelector(s);
@@ -59,13 +59,13 @@ const rememberScreen = (v) => { try { localStorage.setItem('lumen:screen', v); }
 
 /* ---------- Premium ---------- */
 const isPremium = () => S.premium.active || S.premium.trialEnds > Date.now();
-// Offline license check: LUMEN-XXXX-XXXX-CCCC where CCCC is a checksum of the body.
+// Offline license check: HELPFUL-XXXX-XXXX-CCCC (older LUMEN- keys still work) where CCCC is a checksum of the body.
 function keyChecksum(body) {
   let n = 0; for (let i = 0; i < body.length; i++) n = (n + body.charCodeAt(i) * (i + 7) * 31) % 1679616;
   return n.toString(36).toUpperCase().padStart(4, '0');
 }
 function validKey(k) {
-  const m = /^LUMEN-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(k.trim().toUpperCase());
+  const m = /^(?:HELPFUL|LUMEN)-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(k.trim().toUpperCase());
   return !!m && keyChecksum(m[1] + m[2]) === m[3];
 }
 function needPremium(feature) {
@@ -857,7 +857,7 @@ views.premium = () => {
   const p = S.premium, trialLeft = Math.ceil((p.trialEnds - Date.now()) / 864e5);
   const feats = [['Book summaries', '3 titles', 'Full library'], ['Brain games', '3 games', 'All 5 games'], ['Speaking coach', 'Impromptu + warm-ups', '+ Pace coach (WPM)'],
     ['Habits', 'Up to 3', 'Unlimited'], ['Analytics', 'Basic stats', 'Skill trends & insights'], ['Offline use', '✓', '✓'], ['Spaced-repetition review', '✓', '✓']];
-  $('#view').innerHTML = `<div class="header"><div><h1>👑 Lumen Premium</h1><div class="muted">Unlock your full potential — works 100% offline.</div></div></div>
+  $('#view').innerHTML = `<div class="header"><div><h1>👑 Helpful Premium</h1><div class="muted">Unlock your full potential — works 100% offline.</div></div></div>
   ${isPremium() ? `<div class="card hero"><h2>You're Premium ✨</h2><div class="muted">${p.active ? `Plan: ${esc(p.plan)} · License ${esc(p.key || '')}` : `Free trial: ${trialLeft} day(s) left`}</div></div>` : ''}
   <div class="grid g3 section">
     ${[['Monthly', '$9.99', '/month', ''], ['Yearly', '$59.99', '/year', 'Save 50%'], ['Lifetime', '$149', 'one-time', '']].map(([n, pr, per, tag]) =>
@@ -869,7 +869,7 @@ views.premium = () => {
       <tr class="muted"><td></td><td>Free</td><td><b>Premium</b></td></tr>${feats.map(([f, a, b]) => `<tr style="border-top:1px solid var(--border)"><td style="padding:7px 0">${f}</td><td>${a}</td><td><b>${b}</b></td></tr>`).join('')}</table></div>
     <div class="card"><h2>Activate</h2>
       ${!p.trialEnds && !p.active ? '<button class="btn gold" data-act="trial" style="width:100%">Start 7-day free trial</button><div class="muted small" style="margin:8px 0 16px;text-align:center">No account or internet needed</div>' : ''}
-      <div class="muted small">Have a license key?</div><div class="row" style="margin-top:6px"><input id="lic" placeholder="LUMEN-XXXX-XXXX-XXXX"><button class="btn" data-act="activate">Activate</button></div>
+      <div class="muted small">Have a license key?</div><div class="row" style="margin-top:6px"><input id="lic" placeholder="HELPFUL-XXXX-XXXX-XXXX"><button class="btn" data-act="activate">Activate</button></div>
       ${p.active ? '<button class="btn ghost sm" data-act="deactivate" style="margin-top:12px">Deactivate license</button>' : ''}</div>
   </div>`;
 };
@@ -892,7 +892,7 @@ views.settings = () => {
 /* Onboarding */
 function onboarding() {
   const goals = ['📚 Read more', '🧠 Sharpen memory', '🎤 Speak confidently', '🌱 Build habits', '🎯 Improve focus'];
-  modal(`<h2>Welcome to Lumen ✦</h2><p class="muted">Your offline space to learn, train your brain, speak better and grow every day.</p>
+  modal(`<h2>Welcome to Helpful ✦</h2><p class="muted">Your offline space to learn, train your brain, speak better and grow every day.</p>
     <label class="small muted">What should we call you?</label><input id="obName" placeholder="Your name">
     <div class="small muted" style="margin-top:14px">What do you want to work on?</div>
     <div class="choices" id="obGoals" style="justify-content:flex-start;margin-top:8px">${goals.map((g) => `<button class="btn ghost sm">${g}</button>`).join('')}</div>
@@ -952,7 +952,7 @@ const actions = {
   },
   delHabit: (id) => { if (!confirm('Delete this habit and its history?')) return; S.habits = S.habits.filter((h) => h.id !== id); save(); views.grow(); },
   trial: () => { S.premium.trialEnds = Date.now() + 7 * 864e5; save(); toast('👑 Trial started — enjoy Premium!'); go('premium'); },
-  buy: (plan) => modal(`<h2>${esc(plan)} plan</h2><p class="muted">Purchases are completed on the Lumen website. You'll receive a license key you can activate here — offline, forever on this device.</p>
+  buy: (plan) => modal(`<h2>${esc(plan)} plan</h2><p class="muted">Purchases are completed on the Helpful website. You'll receive a license key you can activate here — offline, forever on this device.</p>
     <p class="small muted">(Payment checkout isn't connected in this build. Use the key generator in <code>tools/genkey.js</code> to create test keys.)</p>
     <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">Close</button></div>`),
   activate: () => {
@@ -964,10 +964,10 @@ const actions = {
   saveSettings: () => { S.profile.name = $('#sName').value.trim(); S.profile.dailyGoal = +$('#sGoal').value; S.profile.theme = $('#sTheme').value; save(); renderSide(); toast('Saved'); },
   exportData: async () => {
     if (hasBridge) { if (await window.lumenStore.exportData(S)) toast('Backup saved'); return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); a.download = 'lumen-backup.json'; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); a.download = 'helpful-backup.json'; a.click();
   },
   importData: async () => {
-    const apply = (d) => { if (!d || !d.profile) return toast('Not a Lumen backup'); S = normalise(d); save(); renderSide(); go('today'); toast('Backup restored'); };
+    const apply = (d) => { if (!d || !d.profile) return toast('Not a Helpful backup'); S = normalise(d); save(); renderSide(); go('today'); toast('Backup restored'); };
     if (hasBridge) return apply(await window.lumenStore.importData());
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json';
     inp.onchange = async () => { try { apply(JSON.parse(await inp.files[0].text())); } catch { toast('Could not read file'); } }; inp.click();
